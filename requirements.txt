@@ -1,0 +1,7 @@
+torch>=2.3.0
+numpy>=1.26.0
+scipy>=1.11.0
+scikit-learn>=1.4.0
+pyyaml>=6.0
+pandas>=2.0.0
+tabpfn>=2.0.0

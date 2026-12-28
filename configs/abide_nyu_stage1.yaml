@@ -1,0 +1,110 @@
+# Stage I configuration for ABIDE NYU (116 AAL ROIs)
+main_site: NYU
+diffusion_train_site: NYU
+nodes: 116
+nyu_data_path: data/NYU116.mat
+um_data_path: data/UM116.mat
+phenotypic_file_path: data/Phenotypic_V1_0b.csv
+tabpfn_model_path: ""
+nyu_test_size: 0.2
+split_seed: 42
+random_seed: 42
+device: cuda
+
+# Phenotype-matched reference retrieval
+use_phenotype_matching: true
+phenotype_encoder: tabpfn
+phenotype_site_filter: auto
+phenotype_embedding_dim: 32
+phenotype_k: 5
+cf_target_selection: phenotype
+cf_target_aggregation: median
+cf_target_candidate_pool: 20
+cf_target_distance_weight: 0.25
+cf_target_gradient_weight: 1.0
+cf_target_interpolation_alpha: 1.0
+cf_target_phenotype_weight: 1.0
+
+# Frozen Stage-I GIN probe g_phi
+probe_arch: gin
+probe_epochs: 80
+probe_lr: 0.001
+probe_weight_decay: 0.01
+gin_layers: 3
+gin_hidden_dim: 128
+gin_node_dim: 32
+gin_dropout: 0.15
+gin_adj_top_percent: 100.0
+batch_size: 8
+
+# Source-conditioned diffusion generator T_theta
+diffusion_hidden_dim: 64
+diffusion_mlp_hidden_dim: 128
+diffusion_noise_schedule: cosine
+diffusion_timesteps: 1000
+diffusion_sampling_steps: 20
+diffusion_condition_fusion: concat
+diffusion_prediction_type: x0
+diffusion_train_start: source_noisy
+diffusion_x0_parameterization: source_skip
+diffusion_x0_residual_scale: 1.0
+diffusion_batch_size: 4
+diffusion_restore_best_soundness: true
+sampling_batch_size: 4
+sampling_init: source_noisy
+sampling_t_start_frac: 0.3
+sampling_update: x0_direct
+source_init_noise_scale: 0.1
+
+# Progressive Stage-I schedule & grouped regularization weights:
+# L_gen = L_pair + lambda_std * L_std + lambda_ax * L_ax
+# Default: lambda_std = 5.0 (beta_min = 0.002), lambda_ax = 0.20 (beta_com = 0.4)
+learning_rate: 0.0003
+weight_decay: 0.01
+reconstruction_epochs: 30
+epochs: 30
+finetune_epochs: 5
+pair_loss_weight: 1.0
+classification_weight: 5.0
+minimal_change_weight: 0.01
+guidance_objective: prob_band
+guidance_target_prob_low: 0.75
+guidance_target_prob_high: 0.90
+guidance_underconf_weight: 3.0
+guidance_overconf_weight: 0.5
+guidance_scale: 0.04
+guidance_cls_weight: 1.0
+guidance_cls_start_frac: 0.65
+guidance_cls_end_frac: 0.05
+graph_sparsity: 30.0
+soft_topk_temperature: 0.05
+
+cf_reversibility_weight: 0.20
+cf_composition_weight: 0.20
+cf_null_weight: 0.08
+cf_reversibility_sampling_steps: 4
+soundness_cycle_weight: 0.20
+soundness_path_weight: 0.20
+soundness_null_train_weight: 0.08
+soundness_train_sampling_steps: 4
+stage1_soundness_warmup_epochs: 3
+stage1_soundness_ramp_epochs: 6
+soundness_rev_weight: 1.0
+soundness_comp_weight: 1.0
+soundness_null_weight: 0.5
+soundness_target_prob_high: 0.85
+soundness_target_prob_penalty_weight: 0.5
+soundness_eval_sampling_steps: 20
+
+# Stage-I outputs (Stage II is run cleanly from saved tensors)
+final_classifier_epochs: 0
+final_bnt_cluster_count: 116
+save_cf_tensors: true
+no_save_checkpoints: false
+pretrain_eval_interval: 1
+pretrain_eval_samples: 16
+pretrain_eval_sampling_steps: 8
+reconstruction_eval_interval: 1
+reconstruction_eval_samples: 16
+pseudo_target_quality_eval_samples: 64
+output_dir: outputs/abide_nyu/seed_42/stage1

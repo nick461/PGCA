@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.DS_Store
+._*
+data/
+outputs/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.mat
+*.npy
+*.npz
+*.log
