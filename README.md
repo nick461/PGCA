@@ -87,7 +87,7 @@ python scripts/run_pgca.py --site nyu --seeds 42 --lambda_ax 0.40 --out_dir outp
 
 Verified ABIDE NYU checkpoints (Stage II BNT classifiers `final_cf_aug_best.pt` for seeds 42–46, Stage I frozen GIN probes, and Stage I counterfactual generator weights) are archived separately on Google Drive:
 
-- **Google Drive**: *[Link to be added after Drive upload]*
+- **Google Drive**: https://drive.google.com/drive/folders/1XRFBA48v2-xazGiWG6eNKg9vxcZ-_30l
 
 Only public ABIDE checkpoints are released; in-house RGU weights are withheld for subject privacy.
 
